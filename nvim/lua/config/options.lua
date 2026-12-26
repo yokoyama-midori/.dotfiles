@@ -5,7 +5,8 @@ vim.opt.timeoutlen = 60000 -- <leader> 押したときにwhich-keyの表示を�
 
 -- ヤンクをクリップボードに登録する
 if vim.fn.has("wsl") == 1 then
-  local copy = { "sh", "-c", "iconv -f UTF-8 -t UTF-16LE | clip.exe" }
+  -- BOM付き UTF-16 で出力し、clip.exe に UTF-16LE として認識させる
+  local copy = { "sh", "-c", "iconv -f UTF-8 -t UTF-16 | clip.exe" }
   local paste = {
     "powershell.exe",
     "-NoProfile",
